@@ -1,0 +1,12 @@
+nav {
+  display: inline-flex;
+  gap: 0.5rem;
+}
+
+nav a {
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  text-decoration: none;
+}
