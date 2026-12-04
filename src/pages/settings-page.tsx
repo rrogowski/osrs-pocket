@@ -1,5 +1,4 @@
 import { useActionState } from "react";
-import { auth } from "../firebase/firebase";
 import { changeUsername } from "../firebase/player";
 import { usePlayer } from "../firebase/session";
 
@@ -35,11 +34,9 @@ interface FormState {
 }
 
 const onSubmit = async (_: FormState, data: FormData): Promise<FormState> => {
-  if (!auth.currentUser) return { error: "not logged in", success: null };
-
   const username = data.get("username")!.toString();
   try {
-    await changeUsername(auth.currentUser.uid, username);
+    await changeUsername(username);
     return { error: null, success: `changed username to ${username}` };
   } catch (e) {
     const error = e instanceof Error ? e.message : "unknown error";

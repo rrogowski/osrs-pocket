@@ -1,4 +1,4 @@
-import type { QuestRequirement } from "../../data/quest-details";
+import type { QuestRequirement } from "../../data/quests";
 import { RequirementLine } from "./requirement-line";
 
 interface Props {
@@ -9,7 +9,7 @@ interface Props {
 export const RequirementList: React.FC<Props> = ({ title, requirements }) => {
   return (
     <section>
-      <h2>{title}</h2>
+      <h3>{title}</h3>
       {requirements.length === 0 ? (
         <p>None</p>
       ) : (

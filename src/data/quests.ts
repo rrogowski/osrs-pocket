@@ -1,11 +1,34 @@
+import type { ItemId } from "./items";
+import type { Skill } from "./skills";
+
 interface Quest {
-  id: string;
   name: string;
   questPoints: number;
+  requirements: QuestRequirement[];
+  itemsRequired: QuestRequirement[];
+  rewards: QuestReward[];
 }
 
-export const quests = [
-  { id: "cooks-assisant", name: "Cook's Assisant", questPoints: 1 },
-] as const satisfies Quest[];
+export type QuestRequirement = {
+  type: "item";
+  itemId: ItemId;
+  quantity?: number;
+};
 
-export type QuestId = (typeof quests)[number]["id"];
+type QuestReward = { type: "xp"; skill: Skill; amount: number };
+
+export const quests: Record<string, Quest> = {
+  "cooks-assisant": {
+    name: "Cook's Assisant",
+    questPoints: 1,
+    requirements: [],
+    itemsRequired: [
+      { type: "item", itemId: "egg" },
+      { type: "item", itemId: "bucket-of-milk" },
+      { type: "item", itemId: "pot-of-flour" },
+    ],
+    rewards: [{ type: "xp", skill: "Cooking", amount: 300 }],
+  },
+};
+
+export type QuestId = keyof typeof quests;

@@ -1,13 +1,16 @@
 import "./App.css";
-import bankIcon from "./assets/bank-icon.webp";
-import questPointIcon from "./assets/quest-point-icon.webp";
-import settingsIcon from "./assets/settings-icon.webp";
+import bankIcon from "./assets/icons/bank.webp";
+import questPointIcon from "./assets/icons/quest-point.webp";
+import settingsIcon from "./assets/icons/settings.webp";
+import shopIcon from "./assets/icons/shop.webp";
+import type { QuestId } from "./data/quests";
 import { useSessionStatus } from "./firebase/session";
 import { BankPage } from "./pages/bank-page";
 import { CreatePlayerPage } from "./pages/create-player-page";
 import { QuestPage } from "./pages/quest/quest-page";
 import { QuestsPage } from "./pages/quests-page";
 import { SettingsPage } from "./pages/settings-page";
+import { ShopPage } from "./pages/shop-page";
 import { SignInPage } from "./pages/sign-in-page";
 import { usePath } from "./router";
 
@@ -23,6 +26,10 @@ function App() {
   return (
     <>
       <nav>
+        <a href="/shop">
+          <img src={shopIcon} height={15} width={15} />
+          Shop
+        </a>
         <a href="/bank">
           <img src={bankIcon} height={15} width={15} />
           Bank
@@ -49,6 +56,10 @@ const routes = [
     render: () => <CreatePlayerPage />,
   },
   {
+    pattern: new URLPattern({ pathname: "/shop" }),
+    render: () => <ShopPage />,
+  },
+  {
     pattern: new URLPattern({ pathname: "/bank" }),
     render: () => <BankPage />,
   },
@@ -58,7 +69,7 @@ const routes = [
   },
   {
     pattern: new URLPattern({ pathname: "/quests/:id" }),
-    render: (p: Params) => <QuestPage id={p.id!} />,
+    render: (p: Params) => <QuestPage questId={p.id! as QuestId} />,
   },
   {
     pattern: new URLPattern({ pathname: "/settings" }),

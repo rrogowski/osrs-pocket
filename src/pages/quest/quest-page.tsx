@@ -1,24 +1,41 @@
-import { questDetails } from "../../data/quest-details";
-import { quests } from "../../data/quests";
+import { quests, type QuestId } from "../../data/quests";
+import { completeQuest, isQuestComplete } from "../../firebase/player";
+import { usePlayer } from "../../firebase/session";
+import { useAction } from "../../hooks/use-action";
 import { RequirementList } from "./requirement-list";
 
-export const QuestPage: React.FC<{ id: string }> = ({ id }) => {
-  const quest = quests.find((quest) => quest.id === id);
-  if (!quest) return <p>Quest not found: {id}</p>;
+export const QuestPage: React.FC<{ questId: QuestId }> = ({ questId }) => {
+  const player = usePlayer();
+  const completeQuestAction = useAction(() => completeQuest(questId));
 
-  const { requirements } = questDetails[quest.id];
-  const generalRequirements = requirements.filter((r) => r.type !== "item");
-  const itemRequirements = requirements.filter((r) => r.type === "item");
+  const quest = quests[questId];
+  if (!quest) throw Error(`quest not found: ${questId}`);
 
   return (
     <>
-      <p>{quest.name}</p>
-      <RequirementList
-        title="Requirements"
-        requirements={generalRequirements}
-      />
-      <RequirementList title="Items required" requirements={itemRequirements} />
-      <button>Turn in quest</button>
+      <h2>{quest.name}</h2>
+      {isQuestComplete(player, questId) ? (
+        <img src={`/reward-scrolls/${questId}.webp`} />
+      ) : (
+        <>
+          <RequirementList
+            title="Requirements"
+            requirements={quest.requirements}
+          />
+          <RequirementList
+            title="Items required"
+            requirements={quest.itemsRequired}
+          />
+          <button
+            disabled={
+              completeQuestAction.isPending || isQuestComplete(player, questId)
+            }
+            onClick={completeQuestAction.run}
+          >
+            Complete quest
+          </button>
+        </>
+      )}
     </>
   );
 };

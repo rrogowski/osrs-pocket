@@ -1,0 +1,8 @@
+@font-face {
+  font-family: "RuneScape";
+  src: url("./assets/runescape.woff") format("woff");
+}
+
+body {
+  font-family: "RuneScape", system-ui, sans-serif;
+}

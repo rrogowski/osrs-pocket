@@ -4,9 +4,17 @@ nav {
 }
 
 nav a {
-  color: inherit;
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
+}
+
+a {
+  color: unset;
   text-decoration: none;
+}
+
+button,
+input {
+  font-family: inherit;
 }
